@@ -1,0 +1,349 @@
+.pp-projekts-page-grid {
+  padding: 40px 0 72px;
+  background: radial-gradient(circle at center, #151515 0%, #090909 48%, #040404 100%);
+}
+
+.pp-projekts-carousel-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  border: 1px solid rgba(255, 210, 60, 0.2);
+  background: radial-gradient(circle at center, #1a1a1a 0%, #0d0d0d 40%, #050505 100%);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.pp-projekts-carousel-panel::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 210, 60, 0.2), transparent 46%),
+    radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.08), transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(255, 210, 60, 0.08), transparent 58%);
+  animation: pp-carousel-bg-drift 26s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pp-projekts-carousel-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.pp-projekts-carousel-panel .pp-panel-sheen {
+  opacity: 0.22;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.32), transparent 46%);
+}
+
+.pp-projekts-carousel {
+  width: 100%;
+  color: #ffffff;
+}
+
+.pp-projekts-carousel:focus-visible {
+  outline: 2px solid rgba(255, 210, 60, 0.88);
+  outline-offset: 6px;
+  border-radius: 24px;
+}
+
+.pp-carousel-stage {
+  position: relative;
+  min-height: 510px;
+  perspective: 1800px;
+  perspective-origin: center;
+  touch-action: pan-y;
+}
+
+.pp-carousel-track {
+  position: relative;
+  width: 100%;
+  height: 510px;
+}
+
+.pp-carousel-tile {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(430px, 35vw);
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: default;
+  transition: all var(--pp-carousel-slide-ms, 600ms) cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+  transform-style: preserve-3d;
+}
+
+.pp-carousel-tile.is-active {
+  transform: translate3d(-50%, 0, 0) translateZ(0) scale(1) rotateY(0deg);
+  opacity: 1;
+  z-index: 5;
+  cursor: pointer;
+}
+
+.pp-carousel-tile.is-left-one {
+  transform: translate3d(calc(-50% - 280px), 0, -32px) scale(0.86) rotateY(18deg);
+  opacity: 0.8;
+  z-index: 4;
+}
+
+.pp-carousel-tile.is-right-one {
+  transform: translate3d(calc(-50% + 280px), 0, -32px) scale(0.86) rotateY(-18deg);
+  opacity: 0.8;
+  z-index: 4;
+}
+
+.pp-carousel-tile.is-left-two {
+  transform: translate3d(calc(-50% - 520px), 0, -78px) scale(0.72) rotateY(26deg);
+  opacity: 0.45;
+  z-index: 3;
+}
+
+.pp-carousel-tile.is-right-two {
+  transform: translate3d(calc(-50% + 520px), 0, -78px) scale(0.72) rotateY(-26deg);
+  opacity: 0.45;
+  z-index: 3;
+}
+
+.pp-carousel-tile-inner {
+  --pp-tilt-x: 0deg;
+  --pp-tilt-y: 0deg;
+  --pp-lift: 0px;
+  --pp-scale: 1;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 210, 60, 0.4);
+  background: rgba(20, 20, 20, 0.4);
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 0 12px rgba(255, 210, 60, 0.45),
+    0 0 35px rgba(255, 210, 60, 0.25),
+    0 20px 60px rgba(0, 0, 0, 0.6);
+  transform: translateY(var(--pp-lift)) scale(var(--pp-scale)) rotateX(var(--pp-tilt-x)) rotateY(var(--pp-tilt-y));
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+  will-change: transform;
+}
+
+.pp-carousel-tile img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  border-radius: 22px;
+  display: block;
+}
+
+.pp-carousel-tile-overlay {
+  position: absolute;
+  inset: auto 0 0;
+  height: 42%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0));
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pp-carousel-tile-caption {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  z-index: 2;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-align: left;
+  pointer-events: none;
+}
+
+.pp-carousel-tile-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 0%, rgba(255, 255, 255, 0.14), transparent 58%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pp-carousel-tile-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.25) 45%,
+    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0.25) 55%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.pp-carousel-tile.is-active:hover .pp-carousel-tile-inner,
+.pp-carousel-tile.is-active:focus-visible .pp-carousel-tile-inner {
+  --pp-lift: -8px;
+  --pp-scale: 1.04;
+  border-color: rgba(255, 210, 60, 0.65);
+  box-shadow:
+    0 0 16px rgba(255, 210, 60, 0.6),
+    0 0 46px rgba(255, 210, 60, 0.34),
+    0 24px 70px rgba(0, 0, 0, 0.68);
+}
+
+.pp-carousel-tile:hover .pp-carousel-tile-inner::after,
+.pp-carousel-tile:focus-visible .pp-carousel-tile-inner::after {
+  opacity: 0.95;
+  animation: pp-carousel-shimmer 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pp-carousel-tile:focus-visible {
+  outline: 2px solid rgba(255, 210, 60, 0.88);
+  outline-offset: 4px;
+  border-radius: 22px;
+}
+
+.pp-carousel-controls {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.pp-carousel-arrow {
+  border: 1px solid rgba(255, 210, 60, 0.42);
+  border-radius: 22px;
+  padding: 12px 20px;
+  background: linear-gradient(160deg, rgba(24, 24, 24, 0.9), rgba(11, 11, 11, 0.9));
+  color: #f6f6f6;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.45),
+    0 0 0 rgba(255, 210, 60, 0);
+}
+
+.pp-carousel-arrow:hover,
+.pp-carousel-arrow:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(255, 210, 60, 0.72);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.45),
+    0 0 12px rgba(255, 210, 60, 0.6);
+}
+
+.pp-carousel-dots {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.pp-carousel-dot {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  cursor: pointer;
+  transition: transform 0.24s ease, background-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.pp-carousel-dot.is-active {
+  background: #ffd23c;
+  transform: scale(1.4);
+  box-shadow: 0 0 10px rgba(255, 210, 60, 0.7);
+}
+
+@keyframes pp-carousel-shimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+@keyframes pp-carousel-bg-drift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(2%, 1%, 0) scale(1.04);
+  }
+}
+
+@media (max-width: 1024px) {
+  .pp-carousel-stage,
+  .pp-carousel-track {
+    min-height: 430px;
+    height: 430px;
+  }
+
+  .pp-carousel-tile {
+    width: min(340px, 54vw);
+  }
+
+  .pp-carousel-tile img {
+    height: 420px;
+  }
+
+  .pp-carousel-tile.is-left-one {
+    transform: translate3d(calc(-50% - 220px), 0, -32px) scale(0.86) rotateY(18deg);
+  }
+
+  .pp-carousel-tile.is-right-one {
+    transform: translate3d(calc(-50% + 220px), 0, -32px) scale(0.86) rotateY(-18deg);
+  }
+}
+
+@media (max-width: 767px) {
+  .pp-projekts-carousel-panel {
+    border-radius: 24px;
+  }
+
+  .pp-carousel-stage,
+  .pp-carousel-track {
+    min-height: 340px;
+    height: 340px;
+  }
+
+  .pp-carousel-tile {
+    width: min(92vw, 360px);
+  }
+
+  .pp-carousel-tile img {
+    height: 330px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-projekts-carousel-panel::before,
+  .pp-carousel-tile,
+  .pp-carousel-tile-inner,
+  .pp-carousel-dot,
+  .pp-carousel-arrow {
+    animation: none;
+    transition: none;
+  }
+
+  .pp-carousel-tile:hover .pp-carousel-tile-inner,
+  .pp-carousel-tile:focus-visible .pp-carousel-tile-inner {
+    --pp-lift: 0px;
+    --pp-scale: 1;
+  }
+}

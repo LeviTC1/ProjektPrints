@@ -1,0 +1,432 @@
+.pp-contact-cinematic {
+  --pp-contact-accent: #ffd23c;
+  --pp-contact-surface: rgba(25, 25, 25, 0.65);
+  --pp-contact-border: rgba(255, 255, 255, 0.12);
+  --pp-contact-muted: rgba(255, 255, 255, 0.72);
+  position: relative;
+  padding: 68px 0 80px;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(circle at center, #1b1b1b 0%, #0d0d0d 45%, #050505 100%);
+}
+
+.pp-contact-cinematic::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(circle at 18% 24%, rgba(255, 210, 60, 0.22), transparent 46%),
+    radial-gradient(circle at 85% 12%, rgba(255, 255, 255, 0.1), transparent 42%),
+    radial-gradient(circle at 50% 86%, rgba(255, 210, 60, 0.14), transparent 44%);
+  animation: pp-contact-bg-drift 25s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.pp-contact-cinematic .pp-section-title {
+  color: #ffffff;
+}
+
+.pp-contact-cinematic .pp-section-intro {
+  color: var(--pp-contact-muted);
+}
+
+.pp-contact-cinematic .pp-accent {
+  color: var(--pp-contact-accent);
+}
+
+.pp-contact-section--cinematic {
+  margin-top: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.pp-contact-section--cinematic .pp-section-intro.narrow {
+  max-width: 68ch;
+}
+
+.pp-contact-section--cinematic .pp-contact-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.58fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.pp-contact-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid var(--pp-contact-border);
+  padding: clamp(20px, 2vw, 28px);
+  background: var(--pp-contact-surface);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.65),
+    0 0 18px rgba(255, 210, 60, 0.15);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+  will-change: transform;
+}
+
+.pp-contact-panel .pp-panel-sheen {
+  opacity: 0;
+}
+
+.pp-contact-panel::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -140%;
+  width: 62%;
+  height: 170%;
+  opacity: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.2) 45%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(255, 255, 255, 0.2) 55%,
+    transparent 70%
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.pp-contact-panel:hover,
+.pp-contact-panel:focus-within {
+  transform: translateY(-6px);
+  border-color: rgba(255, 210, 60, 0.35);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.7),
+    0 0 20px rgba(255, 210, 60, 0.3);
+}
+
+.pp-contact-panel:hover::after,
+.pp-contact-panel:focus-within::after {
+  opacity: 1;
+  animation: pp-contact-panel-shimmer 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pp-contact-section--cinematic .pp-contact-form-wrap {
+  padding-right: 0;
+}
+
+.pp-contact-section--cinematic .pp-contact-form-wrap h3,
+.pp-contact-section--cinematic .pp-contact-details h3 {
+  margin: 0 0 16px;
+  color: #ffffff;
+  font-size: clamp(30px, 3vw, 35px);
+}
+
+.pp-contact-section--cinematic .pp-contact-form {
+  background: transparent;
+  padding: 0;
+}
+
+.pp-contact-section--cinematic .pp-form-field > span {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.pp-contact-section--cinematic .pp-form-field input,
+.pp-contact-section--cinematic .pp-form-field textarea,
+.pp-contact-section--cinematic .pp-form-field select {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--pp-contact-border);
+  border-radius: 10px;
+  color: #f2f2f2;
+}
+
+.pp-contact-section--cinematic .pp-form-field select {
+  color-scheme: dark;
+}
+
+.pp-contact-section--cinematic .pp-form-field select option {
+  background: #121212;
+  color: #f2f2f2;
+}
+
+.pp-contact-section--cinematic .pp-form-field select option[value=""] {
+  color: rgba(242, 242, 242, 0.75);
+}
+
+.pp-contact-section--cinematic .pp-form-field textarea {
+  min-height: 155px;
+}
+
+.pp-contact-section--cinematic .pp-form-field input::placeholder,
+.pp-contact-section--cinematic .pp-form-field textarea::placeholder {
+  color: rgba(255, 255, 255, 0.44);
+}
+
+.pp-contact-section--cinematic .pp-form-field input:focus,
+.pp-contact-section--cinematic .pp-form-field textarea:focus,
+.pp-contact-section--cinematic .pp-form-field select:focus {
+  outline: none;
+  border-color: var(--pp-contact-accent);
+  box-shadow: 0 0 8px rgba(255, 210, 60, 0.4);
+}
+
+.pp-contact-section--cinematic .pp-form-field input[aria-invalid="true"],
+.pp-contact-section--cinematic .pp-form-field textarea[aria-invalid="true"],
+.pp-contact-section--cinematic .pp-form-field select[aria-invalid="true"] {
+  border-color: #ff7a7a;
+}
+
+.pp-contact-section--cinematic .pp-form-field small {
+  background: rgba(255, 122, 122, 0.2);
+  color: #ffd8d8;
+  border-radius: 8px;
+}
+
+.pp-contact-section--cinematic .pp-button {
+  border-radius: 10px;
+  background: var(--pp-contact-accent);
+  color: #000000;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease;
+}
+
+.pp-contact-section--cinematic .pp-button:hover:not(:disabled),
+.pp-contact-section--cinematic .pp-button:focus-visible {
+  transform: translateY(-2px);
+  background: #ffe168;
+  box-shadow: 0 6px 20px rgba(255, 210, 60, 0.4);
+}
+
+.pp-contact-section--cinematic .pp-form-status.error {
+  border-radius: 10px;
+  background: rgba(255, 122, 122, 0.2);
+  color: #ffd8d8;
+}
+
+.pp-contact-section--cinematic .pp-form-status.success {
+  border-radius: 10px;
+  background: rgba(119, 238, 204, 0.2);
+  color: #d4fff3;
+}
+
+.pp-contact-section--cinematic .pp-contact-details {
+  padding: 0;
+}
+
+.pp-contact-section--cinematic .pp-contact-item + .pp-contact-item {
+  margin-top: 20px;
+}
+
+.pp-contact-section--cinematic .pp-contact-icon {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--pp-contact-accent);
+  color: #000000;
+}
+
+.pp-contact-section--cinematic .pp-contact-item strong {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.pp-contact-section--cinematic .pp-contact-item p {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.pp-contact-reviews-section {
+  margin-top: 54px;
+  background: transparent;
+}
+
+.pp-contact-reviews-section .pp-section-intro.narrow {
+  max-width: 74ch;
+}
+
+.pp-contact-reviews-section .pp-reviews-carousel {
+  margin-top: 24px;
+}
+
+.pp-contact-reviews-section .pp-reviews-controls {
+  margin-bottom: 20px;
+}
+
+.pp-contact-reviews-section .pp-reviews-controls button {
+  border: 1px solid rgba(255, 210, 60, 0.42);
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(24, 24, 24, 0.9), rgba(11, 11, 11, 0.9));
+  color: #f6f6f6;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 20px;
+  transition:
+    transform 0.24s ease,
+    box-shadow 0.24s ease,
+    border-color 0.24s ease;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.45),
+    0 0 0 rgba(255, 210, 60, 0);
+}
+
+.pp-contact-reviews-section .pp-reviews-controls button:hover,
+.pp-contact-reviews-section .pp-reviews-controls button:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(255, 210, 60, 0.72);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.45),
+    0 0 12px rgba(255, 210, 60, 0.6);
+}
+
+.pp-contact-reviews-section .pp-review-grid.is-cinematic {
+  gap: 22px;
+}
+
+.pp-contact-reviews-section .pp-review-card--cinematic {
+  min-height: 250px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(30, 30, 30, 0.7);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  color: #f3f3f3;
+}
+
+.pp-contact-reviews-section .pp-review-card--cinematic.is-center {
+  transform: translateY(-8px) scale(1.04);
+  border-color: rgba(255, 210, 60, 0.56);
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.66),
+    0 0 16px rgba(255, 210, 60, 0.25);
+}
+
+.pp-contact-reviews-section .pp-review-card--cinematic:hover,
+.pp-contact-reviews-section .pp-review-card--cinematic:focus-visible {
+  transform: translateY(-6px);
+  border-color: rgba(255, 210, 60, 0.46);
+}
+
+.pp-contact-reviews-section .pp-review-head strong {
+  color: #ffffff;
+}
+
+.pp-contact-reviews-section .pp-review-head span {
+  color: rgba(255, 255, 255, 0.64);
+}
+
+.pp-contact-reviews-section .pp-review-card p {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.pp-contact-reviews-section .pp-review-stars {
+  color: var(--pp-contact-accent);
+}
+
+.pp-review-dots {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.pp-review-dot {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.32);
+  cursor: pointer;
+  transition: transform 0.24s ease, background-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.pp-review-dot.is-active {
+  background: var(--pp-contact-accent);
+  transform: scale(1.4);
+  box-shadow: 0 0 10px rgba(255, 210, 60, 0.7);
+}
+
+.pp-contact-reviews-section .pp-reviews-verified {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.pp-contact-map-section {
+  margin-top: 54px;
+  padding-bottom: 0;
+}
+
+.pp-contact-map-panel {
+  padding: 0;
+  border-radius: 22px;
+}
+
+.pp-contact-map-panel iframe {
+  display: block;
+  width: 100%;
+  height: 430px;
+  border: 0;
+}
+
+@keyframes pp-contact-bg-drift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(2%, 1%, 0) scale(1.04);
+  }
+}
+
+@keyframes pp-contact-panel-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(350%) skewX(-18deg);
+  }
+}
+
+@media (max-width: 1200px) {
+  .pp-contact-section--cinematic .pp-contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pp-contact-reviews-section .pp-review-card--cinematic.is-center {
+    transform: translateY(-6px) scale(1.02);
+  }
+}
+
+@media (max-width: 767px) {
+  .pp-contact-cinematic {
+    padding: 54px 0 60px;
+  }
+
+  .pp-contact-section--cinematic .pp-contact-form-wrap h3,
+  .pp-contact-section--cinematic .pp-contact-details h3 {
+    font-size: 28px;
+  }
+
+  .pp-contact-map-panel iframe {
+    height: 320px;
+  }
+
+  .pp-contact-reviews-section .pp-review-card--cinematic.is-center {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-contact-cinematic::before,
+  .pp-contact-panel,
+  .pp-contact-panel::after,
+  .pp-contact-reviews-section .pp-reviews-controls button,
+  .pp-review-dot,
+  .pp-contact-reviews-section .pp-review-card--cinematic {
+    animation: none;
+    transition: none;
+  }
+
+  .pp-contact-panel:hover,
+  .pp-contact-panel:focus-within,
+  .pp-contact-reviews-section .pp-review-card--cinematic:hover,
+  .pp-contact-reviews-section .pp-review-card--cinematic:focus-visible {
+    transform: none;
+  }
+}

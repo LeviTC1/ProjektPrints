@@ -1,0 +1,89 @@
+.pp-carousel-stage,
+.pp-services-grid,
+.pp-review-grid,
+.pp-contact-grid {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.pp-carousel-tile-inner {
+  --pp-tilt-x: 0deg;
+  --pp-tilt-y: 0deg;
+  --pp-tilt-scale: var(--pp-scale, 1);
+  --pp-light-angle: 120deg;
+  transform: perspective(1200px) translateY(var(--pp-lift, 0px)) scale(var(--pp-tilt-scale)) rotateX(var(--pp-tilt-x)) rotateY(var(--pp-tilt-y));
+  will-change: transform;
+}
+
+.pp-home-page .pp-interactive-tile.pp-review-card,
+.pp-services-page-cinematic .pp-interactive-tile.pp-review-card,
+.pp-contact-cinematic .pp-interactive-tile.pp-review-card {
+  --pp-tilt-x: 0deg;
+  --pp-tilt-y: 0deg;
+  --pp-tilt-lift: 0px;
+  --pp-tilt-scale: 1;
+  --pp-light-angle: 120deg;
+  transform: perspective(1200px) rotateX(var(--pp-tilt-x)) rotateY(var(--pp-tilt-y)) translateY(var(--pp-tilt-lift)) scale(var(--pp-tilt-scale));
+  transform-style: preserve-3d;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+  will-change: transform;
+}
+
+.pp-home-page .pp-interactive-tile.pp-review-card--cinematic.is-center,
+.pp-services-page-cinematic .pp-interactive-tile.pp-review-card--cinematic.is-center,
+.pp-contact-cinematic .pp-interactive-tile.pp-review-card--cinematic.is-center {
+  --pp-tilt-lift: -8px;
+  --pp-tilt-scale: 1.04;
+}
+
+.pp-home-page .pp-interactive-tile.pp-review-card:hover,
+.pp-home-page .pp-interactive-tile.pp-review-card:focus-visible,
+.pp-home-page .pp-interactive-tile.pp-review-card.pp-tilt-active,
+.pp-services-page-cinematic .pp-interactive-tile.pp-review-card:hover,
+.pp-services-page-cinematic .pp-interactive-tile.pp-review-card:focus-visible,
+.pp-services-page-cinematic .pp-interactive-tile.pp-review-card.pp-tilt-active,
+.pp-contact-cinematic .pp-interactive-tile.pp-review-card:hover,
+.pp-contact-cinematic .pp-interactive-tile.pp-review-card:focus-visible,
+.pp-contact-cinematic .pp-interactive-tile.pp-review-card.pp-tilt-active {
+  --pp-tilt-lift: -6px;
+  --pp-tilt-scale: 1.03;
+  box-shadow:
+    0 0 14px rgba(255, 210, 60, 0.45),
+    0 0 40px rgba(255, 210, 60, 0.25),
+    0 25px 70px rgba(0, 0, 0, 0.6);
+}
+
+.pp-carousel-tile.is-active .pp-carousel-tile-inner.pp-tilt-active {
+  --pp-tilt-scale: 1.03;
+  box-shadow:
+    0 0 14px rgba(255, 210, 60, 0.45),
+    0 0 40px rgba(255, 210, 60, 0.25),
+    0 25px 70px rgba(0, 0, 0, 0.6);
+}
+
+.pp-carousel-tile-inner::after,
+.pp-interactive-tile::after {
+  background: linear-gradient(
+    var(--pp-light-angle, 120deg),
+    transparent 30%,
+    rgba(255, 255, 255, 0.25) 45%,
+    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0.25) 55%,
+    transparent 70%
+  );
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .pp-carousel-tile-inner,
+  .pp-home-page .pp-interactive-tile.pp-review-card,
+  .pp-services-page-cinematic .pp-interactive-tile.pp-review-card,
+  .pp-contact-cinematic .pp-interactive-tile.pp-review-card {
+    --pp-tilt-x: 0deg;
+    --pp-tilt-y: 0deg;
+    --pp-tilt-lift: 0px;
+    --pp-light-angle: 120deg;
+  }
+}

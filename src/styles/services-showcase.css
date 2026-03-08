@@ -1,0 +1,598 @@
+.pp-service-detail-page {
+  --pp-service-accent: #ffd23c;
+}
+
+.pp-service-detail-page .pp-accent {
+  color: var(--pp-service-accent);
+}
+
+.pp-service-detail-page .pp-hero {
+  padding: 118px 0 108px;
+}
+
+.pp-service-detail-page .pp-hero-panel {
+  border-color: rgba(255, 255, 255, 0.38);
+  box-shadow:
+    0 30px 65px rgba(0, 0, 0, 0.34),
+    0 0 18px rgba(255, 210, 60, 0.2);
+}
+
+.pp-service-showcase {
+  position: relative;
+  padding: 62px 0 80px;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(circle at center, #1b1b1b 0%, #0d0d0d 45%, #050505 100%);
+}
+
+.pp-service-showcase::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(circle at 20% 16%, rgba(255, 210, 60, 0.2), transparent 44%),
+    radial-gradient(circle at 82% 24%, rgba(255, 255, 255, 0.09), transparent 42%),
+    radial-gradient(circle at 40% 78%, rgba(255, 210, 60, 0.13), transparent 46%);
+  animation: pp-service-bg-drift 24s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.pp-service-showcase .pp-section-title {
+  color: #ffffff;
+}
+
+.pp-service-showcase .pp-section-intro {
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.pp-service-showcase .pp-service-detail {
+  margin-top: 0;
+}
+
+.pp-service-description-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: clamp(20px, 2vw, 28px);
+  background: rgba(25, 25, 25, 0.65);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.65),
+    0 0 18px rgba(255, 210, 60, 0.15);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+  will-change: transform;
+}
+
+.pp-service-description-panel .pp-panel-sheen {
+  opacity: 0;
+}
+
+.pp-service-description-panel::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -140%;
+  width: 62%;
+  height: 170%;
+  opacity: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.2) 45%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(255, 255, 255, 0.2) 55%,
+    transparent 70%
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.pp-service-description-panel:hover,
+.pp-service-description-panel:focus-within {
+  transform: translateY(-6px);
+  border-color: rgba(255, 210, 60, 0.35);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.7),
+    0 0 20px rgba(255, 210, 60, 0.3);
+}
+
+.pp-service-description-panel:hover::after,
+.pp-service-description-panel:focus-within::after {
+  opacity: 1;
+  animation: pp-service-panel-shimmer 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pp-service-showcase .pp-detail-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 30px;
+  align-items: center;
+}
+
+.pp-service-showcase .pp-detail-copy p {
+  width: 100%;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.pp-service-showcase .pp-detail-copy .pp-feature-list li {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.pp-service-showcase .pp-detail-copy .pp-feature-list li::before {
+  background: var(--pp-service-accent);
+}
+
+.pp-service-showcase .pp-detail-image {
+  border-radius: 22px;
+  height: min(600px, 62vh);
+}
+
+.pp-service-recent-work {
+  margin: 56px 0 0;
+  background: transparent;
+}
+
+.pp-service-recent-work .pp-section-intro.narrow {
+  max-width: 74ch;
+}
+
+.pp-service-carousel-panel {
+  margin-top: 22px;
+}
+
+.pp-service-carousel-panel .pp-panel-sheen {
+  opacity: 0.22;
+}
+
+.pp-service-cta-wrap {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+}
+
+.pp-service-cta {
+  border: 1px solid rgba(255, 210, 60, 0.42);
+  border-radius: 22px;
+  padding: 14px 24px;
+  background: linear-gradient(160deg, rgba(24, 24, 24, 0.9), rgba(11, 11, 11, 0.9));
+  color: #f6f6f6;
+  font-size: 16px;
+  font-weight: 600;
+  transition:
+    transform 0.24s ease,
+    box-shadow 0.24s ease,
+    border-color 0.24s ease;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.45),
+    0 0 0 rgba(255, 210, 60, 0);
+}
+
+.pp-service-cta:hover,
+.pp-service-cta:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(255, 210, 60, 0.72);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.45),
+    0 0 12px rgba(255, 210, 60, 0.6);
+}
+
+@keyframes pp-service-bg-drift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(2%, 1%, 0) scale(1.04);
+  }
+}
+
+@keyframes pp-service-panel-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(350%) skewX(-18deg);
+  }
+}
+
+@media (max-width: 1100px) {
+  .pp-service-showcase .pp-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pp-service-showcase .pp-detail-image {
+    height: min(460px, 58vh);
+  }
+}
+
+@media (max-width: 767px) {
+  .pp-service-showcase {
+    padding: 48px 0 60px;
+  }
+
+  .pp-service-description-panel,
+  .pp-service-carousel-panel {
+    border-radius: 22px;
+  }
+
+  .pp-service-showcase .pp-detail-image {
+    height: min(380px, 56vh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-service-showcase::before,
+  .pp-service-description-panel,
+  .pp-service-description-panel::after,
+  .pp-service-cta {
+    animation: none;
+    transition: none;
+  }
+
+  .pp-service-description-panel:hover,
+  .pp-service-description-panel:focus-within,
+  .pp-service-cta:hover,
+  .pp-service-cta:focus-visible {
+    transform: none;
+  }
+}
+
+.pp-services-page-main {
+  --pp-service-main-accent: #ffd23c;
+}
+
+.pp-services-page-main .pp-accent {
+  color: var(--pp-service-main-accent);
+}
+
+.pp-services-page-main .pp-hero {
+  padding: 118px 0 108px;
+}
+
+.pp-services-page-main .pp-hero-panel {
+  border-color: rgba(255, 255, 255, 0.38);
+  box-shadow:
+    0 30px 65px rgba(0, 0, 0, 0.34),
+    0 0 18px rgba(255, 210, 60, 0.2);
+}
+
+.pp-services-page-cinematic {
+  position: relative;
+  padding: 62px 0 80px;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(circle at center, #1b1b1b 0%, #0d0d0d 45%, #050505 100%);
+}
+
+.pp-services-page-cinematic::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(circle at 20% 16%, rgba(255, 210, 60, 0.2), transparent 44%),
+    radial-gradient(circle at 82% 24%, rgba(255, 255, 255, 0.09), transparent 42%),
+    radial-gradient(circle at 40% 78%, rgba(255, 210, 60, 0.13), transparent 46%);
+  animation: pp-service-bg-drift 24s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.pp-services-page-cinematic .pp-section-title {
+  color: #ffffff;
+}
+
+.pp-services-page-cinematic .pp-section-intro {
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.pp-services-overview--cinematic {
+  margin-top: 0;
+}
+
+.pp-services-overview--cinematic .pp-container {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.pp-services-overview--cinematic .pp-service-row {
+  margin-bottom: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 30px;
+}
+
+.pp-services-row-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: clamp(20px, 2vw, 28px);
+  background: rgba(25, 25, 25, 0.65);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.65),
+    0 0 18px rgba(255, 210, 60, 0.15);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+  will-change: transform;
+}
+
+.pp-services-row-panel .pp-panel-sheen {
+  opacity: 0;
+}
+
+.pp-services-row-panel::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -140%;
+  width: 62%;
+  height: 170%;
+  opacity: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.2) 45%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(255, 255, 255, 0.2) 55%,
+    transparent 70%
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.pp-services-row-panel:hover,
+.pp-services-row-panel:focus-within {
+  transform: translateY(-6px);
+  border-color: rgba(255, 210, 60, 0.35);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.7),
+    0 0 20px rgba(255, 210, 60, 0.3);
+}
+
+.pp-services-row-panel:hover::after,
+.pp-services-row-panel:focus-within::after {
+  opacity: 1;
+  animation: pp-service-panel-shimmer 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pp-services-page-cinematic .pp-service-row-copy h2 {
+  color: #ffffff;
+}
+
+.pp-services-page-cinematic .pp-service-row-copy p {
+  width: 100%;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.pp-services-page-cinematic .pp-service-row-copy .pp-feature-list li {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.pp-services-page-cinematic .pp-service-row-copy .pp-feature-list li::before {
+  background: var(--pp-service-main-accent);
+}
+
+.pp-services-page-cinematic .pp-service-row-image {
+  height: min(420px, 50vh);
+  border-radius: 22px;
+}
+
+.pp-services-page-cinematic .pp-secondary-button {
+  border: 1px solid rgba(255, 210, 60, 0.42);
+  border-radius: 22px;
+  padding: 14px 24px;
+  background: linear-gradient(160deg, rgba(24, 24, 24, 0.9), rgba(11, 11, 11, 0.9));
+  color: #f6f6f6;
+  transition:
+    transform 0.24s ease,
+    box-shadow 0.24s ease,
+    border-color 0.24s ease;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.45),
+    0 0 0 rgba(255, 210, 60, 0);
+}
+
+.pp-services-page-cinematic .pp-secondary-button:hover,
+.pp-services-page-cinematic .pp-secondary-button:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(255, 210, 60, 0.72);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.45),
+    0 0 12px rgba(255, 210, 60, 0.6);
+}
+
+.pp-services-page-cinematic .pp-why-choose {
+  padding: 56px 0;
+  background: transparent;
+}
+
+.pp-services-page-cinematic .pp-why-grid {
+  margin-top: 24px;
+  gap: 22px;
+}
+
+.pp-services-page-cinematic .pp-why-card {
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(25, 25, 25, 0.62);
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.5),
+    0 0 14px rgba(255, 210, 60, 0.12);
+  padding: 18px 18px 20px;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+
+.pp-services-page-cinematic .pp-why-card:hover,
+.pp-services-page-cinematic .pp-why-card:focus-within {
+  transform: translateY(-6px);
+  border-color: rgba(255, 210, 60, 0.35);
+  box-shadow:
+    0 26px 62px rgba(0, 0, 0, 0.6),
+    0 0 18px rgba(255, 210, 60, 0.22);
+}
+
+.pp-services-page-cinematic .pp-why-icon {
+  background: var(--pp-service-main-accent);
+  color: #000000;
+}
+
+.pp-services-reviews-section {
+  margin-top: 14px;
+}
+
+.pp-services-reviews-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: clamp(20px, 2vw, 28px);
+  background: rgba(25, 25, 25, 0.65);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.65),
+    0 0 18px rgba(255, 210, 60, 0.15);
+}
+
+.pp-services-reviews-panel .pp-panel-sheen {
+  opacity: 0;
+}
+
+.pp-services-reviews-panel .pp-section-intro.narrow {
+  max-width: 74ch;
+}
+
+.pp-services-reviews-panel .pp-reviews-controls button {
+  border: 1px solid rgba(255, 210, 60, 0.42);
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(24, 24, 24, 0.9), rgba(11, 11, 11, 0.9));
+  color: #f6f6f6;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 20px;
+  transition:
+    transform 0.24s ease,
+    box-shadow 0.24s ease,
+    border-color 0.24s ease;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.45),
+    0 0 0 rgba(255, 210, 60, 0);
+}
+
+.pp-services-reviews-panel .pp-reviews-controls button:hover,
+.pp-services-reviews-panel .pp-reviews-controls button:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(255, 210, 60, 0.72);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.45),
+    0 0 12px rgba(255, 210, 60, 0.6);
+}
+
+.pp-services-reviews-panel .pp-review-grid.is-cinematic {
+  gap: 22px;
+}
+
+.pp-services-reviews-panel .pp-review-card--cinematic {
+  min-height: 250px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(30, 30, 30, 0.7);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  color: #f3f3f3;
+}
+
+.pp-services-reviews-panel .pp-review-card--cinematic.is-center {
+  transform: translateY(-8px) scale(1.04);
+  border-color: rgba(255, 210, 60, 0.56);
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.66),
+    0 0 16px rgba(255, 210, 60, 0.25);
+}
+
+.pp-services-reviews-panel .pp-review-card--cinematic:hover,
+.pp-services-reviews-panel .pp-review-card--cinematic:focus-visible {
+  transform: translateY(-6px);
+  border-color: rgba(255, 210, 60, 0.46);
+}
+
+.pp-services-reviews-panel .pp-review-head strong {
+  color: #ffffff;
+}
+
+.pp-services-reviews-panel .pp-review-head span {
+  color: rgba(255, 255, 255, 0.64);
+}
+
+.pp-services-reviews-panel .pp-review-card p {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.pp-services-reviews-panel .pp-review-stars {
+  color: var(--pp-service-main-accent);
+}
+
+.pp-services-reviews-panel .pp-review-dot.is-active {
+  background: var(--pp-service-main-accent);
+  box-shadow: 0 0 10px rgba(255, 210, 60, 0.7);
+}
+
+.pp-services-reviews-panel .pp-reviews-verified {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+@media (max-width: 1100px) {
+  .pp-services-overview--cinematic .pp-service-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .pp-services-page-cinematic {
+    padding: 48px 0 60px;
+  }
+
+  .pp-services-row-panel,
+  .pp-services-reviews-panel {
+    border-radius: 22px;
+  }
+
+  .pp-services-page-cinematic .pp-service-row-image {
+    height: min(320px, 52vh);
+  }
+
+  .pp-services-reviews-panel .pp-review-card--cinematic.is-center {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-services-page-cinematic::before,
+  .pp-services-row-panel,
+  .pp-services-row-panel::after,
+  .pp-services-page-cinematic .pp-secondary-button,
+  .pp-services-page-cinematic .pp-why-card,
+  .pp-services-reviews-panel .pp-review-card--cinematic {
+    animation: none;
+    transition: none;
+  }
+
+  .pp-services-row-panel:hover,
+  .pp-services-row-panel:focus-within,
+  .pp-services-page-cinematic .pp-secondary-button:hover,
+  .pp-services-page-cinematic .pp-secondary-button:focus-visible,
+  .pp-services-page-cinematic .pp-why-card:hover,
+  .pp-services-page-cinematic .pp-why-card:focus-within,
+  .pp-services-reviews-panel .pp-review-card--cinematic:hover,
+  .pp-services-reviews-panel .pp-review-card--cinematic:focus-visible {
+    transform: none;
+  }
+}

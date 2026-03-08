@@ -1,0 +1,72 @@
+.pp-carousel-tile-inner,
+.pp-service-card,
+.projekt-tile,
+.pp-review-card,
+.pp-contact-panel {
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --spot-opacity: 0;
+  position: relative;
+}
+
+.pp-carousel-tile-inner::before,
+.pp-service-card::before,
+.projekt-tile::before,
+.pp-review-card::before,
+.pp-contact-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--spot-opacity);
+  background: radial-gradient(
+    circle at var(--spot-x) var(--spot-y),
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.14) 20%,
+    rgba(255, 255, 255, 0.05) 42%,
+    transparent 65%
+  );
+  transition: opacity 0.3s ease;
+  mix-blend-mode: screen;
+  will-change: opacity;
+}
+
+.pp-carousel-tile-inner::before {
+  z-index: 2;
+}
+
+.pp-service-card::before,
+.projekt-tile::before,
+.pp-review-card::before,
+.pp-contact-panel::before {
+  z-index: 3;
+}
+
+.pp-carousel-tile-inner.pp-spotlight-active::before,
+.pp-service-card.pp-spotlight-active::before,
+.projekt-tile.pp-spotlight-active::before,
+.pp-review-card.pp-spotlight-active::before,
+.pp-contact-panel.pp-spotlight-active::before {
+  --spot-opacity: 1;
+}
+
+.pp-carousel-tile-inner.pp-spotlight-active,
+.projekt-tile.pp-spotlight-active,
+.pp-review-card.pp-spotlight-active,
+.pp-contact-panel.pp-spotlight-active {
+  box-shadow:
+    0 0 22px rgba(255, 210, 60, 0.5),
+    0 0 44px rgba(255, 210, 60, 0.28),
+    0 25px 70px rgba(0, 0, 0, 0.6);
+}
+
+@media (pointer: coarse) {
+  .pp-carousel-tile-inner::before,
+  .pp-service-card::before,
+  .projekt-tile::before,
+  .pp-review-card::before,
+  .pp-contact-panel::before {
+    display: none;
+  }
+}
