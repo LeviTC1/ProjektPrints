@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { PointerEvent as ReactPointerEvent } from "react";
 import type { ReviewItem } from "../../types/content";
 import { InteractiveTile } from "../UI/InteractiveTile";
 import { TileGrid } from "../UI/TileGrid";
@@ -29,7 +30,21 @@ export function Reviews({ reviews, tileMode = false, variant = "default" }: Revi
   const isCinematic = variant === "cinematic";
   const [index, setIndex] = useState(0);
   const [cardsPerView, setCardsPerView] = useState(() => getCardsPerView());
+  const [slideDurationMs, setSlideDurationMs] = useState(560);
+  const [slideDirection, setSlideDirection] = useState<"forward" | "backward" | null>(null);
   const activeIndex = reviews.length === 0 ? 0 : wrapIndex(index, reviews.length);
+  const pointerIdRef = useRef<number | null>(null);
+  const pointerStartXRef = useRef<number | null>(null);
+  const pointerStartAtRef = useRef<number | null>(null);
+  const slideResetTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (slideResetTimerRef.current !== null) {
+        window.clearTimeout(slideResetTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     const handleResize = () => setCardsPerView(getCardsPerView());
@@ -78,24 +93,75 @@ export function Reviews({ reviews, tileMode = false, variant = "default" }: Revi
     });
   }, [activeIndex, cardsPerView, isCinematic, reviews]);
 
-  const goPrevious = () => {
+  const startSlide = (direction: "forward" | "backward", durationMs = 560) => {
+    setSlideDurationMs(durationMs);
+    setSlideDirection(direction);
+
+    if (slideResetTimerRef.current !== null) {
+      window.clearTimeout(slideResetTimerRef.current);
+    }
+
+    slideResetTimerRef.current = window.setTimeout(() => {
+      setSlideDirection(null);
+    }, durationMs);
+  };
+
+  const goPrevious = (durationMs = 560) => {
     if (reviews.length === 0) {
       return;
     }
 
+    startSlide("backward", durationMs);
     setIndex((previous) =>
       wrapIndex(previous - (isCinematic ? 1 : cardsPerView), reviews.length),
     );
   };
 
-  const goNext = () => {
+  const goNext = (durationMs = 560) => {
     if (reviews.length === 0) {
       return;
     }
 
+    startSlide("forward", durationMs);
     setIndex((previous) =>
       wrapIndex(previous + (isCinematic ? 1 : cardsPerView), reviews.length),
     );
+  };
+
+  const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    pointerIdRef.current = event.pointerId;
+    pointerStartXRef.current = event.clientX;
+    pointerStartAtRef.current = window.performance.now();
+  };
+
+  const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (pointerIdRef.current !== event.pointerId || pointerStartXRef.current === null) {
+      return;
+    }
+
+    const deltaX = event.clientX - pointerStartXRef.current;
+    const elapsed = Math.max(16, window.performance.now() - (pointerStartAtRef.current ?? window.performance.now()));
+    const velocity = Math.abs(deltaX) / elapsed;
+    const threshold = 36;
+
+    if (Math.abs(deltaX) >= threshold) {
+      const durationMs = velocity >= 1.7 ? 260 : velocity >= 1.1 ? 320 : velocity >= 0.75 ? 400 : 520;
+      if (deltaX > 0) {
+        goPrevious(durationMs);
+      } else {
+        goNext(durationMs);
+      }
+    }
+
+    pointerIdRef.current = null;
+    pointerStartXRef.current = null;
+    pointerStartAtRef.current = null;
+  };
+
+  const onPointerCancel = () => {
+    pointerIdRef.current = null;
+    pointerStartXRef.current = null;
+    pointerStartAtRef.current = null;
   };
 
   if (reviews.length === 0) {
@@ -112,21 +178,31 @@ export function Reviews({ reviews, tileMode = false, variant = "default" }: Revi
         .filter(Boolean)
         .join(" ")}
       aria-live="polite"
+      onPointerDown={onPointerDown}
+      onPointerUp={onPointerUp}
+      onPointerCancel={onPointerCancel}
     >
       <div className="pp-reviews-controls">
-        <button type="button" onClick={goPrevious} aria-label="Previous reviews">
+        <button type="button" onClick={() => goPrevious()} aria-label="Previous reviews">
           Prev
         </button>
-        <button type="button" onClick={goNext} aria-label="Next reviews">
+        <button type="button" onClick={() => goNext()} aria-label="Next reviews">
           Next
         </button>
       </div>
 
       <TileGrid
-        columns={3}
-        className={["pp-review-grid", tileMode ? "is-tile-mode" : "", isCinematic ? "is-cinematic" : ""]
+        columns={cardsPerView as 1 | 2 | 3}
+        className={[
+          "pp-review-grid",
+          tileMode ? "is-tile-mode" : "",
+          isCinematic ? "is-cinematic" : "",
+          cardsPerView === 1 && slideDirection === "forward" ? "is-sliding-forward" : "",
+          cardsPerView === 1 && slideDirection === "backward" ? "is-sliding-backward" : "",
+        ]
           .filter(Boolean)
           .join(" ")}
+        style={{ ["--pp-review-slide-ms" as string]: `${slideDurationMs}ms` }}
       >
         {visibleReviews.map((review, visibleIndex) => (
           <InteractiveTile
@@ -167,7 +243,12 @@ export function Reviews({ reviews, tileMode = false, variant = "default" }: Revi
               aria-selected={activeIndex === reviewIndex}
               aria-label={`Go to review ${reviewIndex + 1}`}
               className={["pp-review-dot", activeIndex === reviewIndex ? "is-active" : ""].join(" ")}
-              onClick={() => setIndex(reviewIndex)}
+              onClick={() => {
+                if (cardsPerView === 1) {
+                  startSlide(reviewIndex > activeIndex ? "forward" : "backward");
+                }
+                setIndex(reviewIndex);
+              }}
             />
           ))}
         </div>

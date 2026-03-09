@@ -566,6 +566,7 @@ main {
 
 .pp-reviews-carousel {
   margin-top: 16px;
+  touch-action: pan-y;
 }
 
 .pp-reviews-controls {
@@ -585,9 +586,18 @@ main {
 }
 
 .pp-review-grid {
+  --pp-review-slide-ms: 560ms;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 15px;
+}
+
+.pp-review-grid.is-sliding-forward .pp-review-card {
+  animation: pp-review-slide-forward var(--pp-review-slide-ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pp-review-grid.is-sliding-backward .pp-review-card {
+  animation: pp-review-slide-backward var(--pp-review-slide-ms) cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .pp-review-card {
@@ -596,6 +606,7 @@ main {
   padding: 16px;
   background: var(--pp-white);
   min-height: 220px;
+  min-width: 0;
 }
 
 .pp-review-head {
@@ -606,6 +617,7 @@ main {
 
 .pp-review-head strong {
   font-size: 16px;
+  min-width: 0;
 }
 
 .pp-review-head span {
@@ -630,6 +642,28 @@ main {
   text-align: center;
   font-size: 14px;
   color: #4d4d4d;
+}
+
+@keyframes pp-review-slide-forward {
+  0% {
+    transform: translate3d(26px, 0, 0);
+    opacity: 0.25;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes pp-review-slide-backward {
+  0% {
+    transform: translate3d(-26px, 0, 0);
+    opacity: 0.25;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
 }
 
 .pp-contact-section {
@@ -1195,6 +1229,10 @@ main {
 
 .pp-tile-grid.is-two {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pp-tile-grid.is-one {
+  grid-template-columns: 1fr;
 }
 
 .pp-interactive-tile {

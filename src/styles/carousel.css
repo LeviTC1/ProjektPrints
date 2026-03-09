@@ -318,16 +318,38 @@
 
   .pp-carousel-stage,
   .pp-carousel-track {
-    min-height: 340px;
-    height: 340px;
+    min-height: 270px;
+    height: 270px;
   }
 
   .pp-carousel-tile {
-    width: min(92vw, 360px);
+    width: min(64vw, 246px);
   }
 
   .pp-carousel-tile img {
-    height: 330px;
+    height: 260px;
+  }
+
+  .pp-carousel-tile.is-active {
+    transform: translate3d(-50%, 0, 0) scale(0.98) rotateY(0deg);
+  }
+
+  .pp-carousel-tile.is-left-one {
+    transform: translate3d(calc(-50% - 38vw), 0, -46px) scale(0.74) rotateY(22deg);
+    opacity: 0.62;
+  }
+
+  .pp-carousel-tile.is-right-one {
+    transform: translate3d(calc(-50% + 38vw), 0, -46px) scale(0.74) rotateY(-22deg);
+    opacity: 0.62;
+  }
+
+  .pp-carousel-controls {
+    margin-top: 14px;
+  }
+
+  .pp-carousel-dots {
+    margin-top: 12px;
   }
 }
 

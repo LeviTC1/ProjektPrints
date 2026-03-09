@@ -4,6 +4,7 @@ import type {
   FocusEvent as ReactFocusEvent,
   KeyboardEvent as ReactKeyboardEvent,
   PointerEvent as ReactPointerEvent,
+  TouchEvent as ReactTouchEvent,
   WheelEvent as ReactWheelEvent,
 } from "react";
 import { getProjectCaseStudy } from "../../data/projekts";
@@ -44,7 +45,7 @@ function getViewportMode() {
 
 function offsetsForMode(mode: ViewportMode): Array<-2 | -1 | 0 | 1 | 2> {
   if (mode === "mobile") {
-    return [0];
+    return [-1, 0, 1];
   }
 
   if (mode === "tablet") {
@@ -60,7 +61,10 @@ export function ProjektsCarousel({ items }: ProjektsCarouselProps) {
     typeof window === "undefined" ? "desktop" : getViewportMode(),
   );
   const [pointerStartX, setPointerStartX] = useState<number | null>(null);
+  const [pointerStartAt, setPointerStartAt] = useState<number | null>(null);
   const [pointerId, setPointerId] = useState<number | null>(null);
+  const touchStartXRef = useRef<number | null>(null);
+  const touchStartAtRef = useRef<number | null>(null);
   const [isHovered, setIsHovered] = useState(false);
   const [hasKeyboardFocus, setHasKeyboardFocus] = useState(false);
   const [slideDurationMs, setSlideDurationMs] = useState(600);
@@ -144,8 +148,40 @@ export function ProjektsCarousel({ items }: ProjektsCarouselProps) {
     }
 
     setPointerStartX(event.clientX);
+    setPointerStartAt(window.performance.now());
     setPointerId(event.pointerId);
   };
+
+  const runSwipe = useCallback(
+    (delta: number, elapsed: number) => {
+      const speed = Math.abs(delta) / Math.max(16, elapsed);
+      const swipeThreshold = viewportMode === "mobile" ? 28 : 45;
+
+      if (Math.abs(delta) < swipeThreshold) {
+        return;
+      }
+
+      const duration = speed >= 2.2 ? 170 : speed >= 1.5 ? 230 : speed >= 1 ? 320 : 500;
+      const steps = speed >= 2.8 && Math.abs(delta) > swipeThreshold * 2.1 ? 2 : 1;
+      const stepGap = Math.max(95, Math.round(duration * 0.52));
+
+      setSlideDurationMs(duration);
+      scheduledWheelStepsRef.current.forEach((timer) => window.clearTimeout(timer));
+      scheduledWheelStepsRef.current = [];
+
+      for (let step = 0; step < steps; step += 1) {
+        const timeout = window.setTimeout(() => {
+          if (delta >= swipeThreshold) {
+            goPrevious();
+          } else {
+            goNext();
+          }
+        }, step * stepGap);
+        scheduledWheelStepsRef.current.push(timeout);
+      }
+    },
+    [goNext, goPrevious, viewportMode],
+  );
 
   const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (viewerState !== null) {
@@ -157,21 +193,45 @@ export function ProjektsCarousel({ items }: ProjektsCarouselProps) {
     }
 
     const delta = event.clientX - pointerStartX;
-    const swipeThreshold = 45;
-
-    if (delta >= swipeThreshold) {
-      goPrevious();
-    } else if (delta <= -swipeThreshold) {
-      goNext();
-    }
+    const elapsed = window.performance.now() - (pointerStartAt ?? window.performance.now());
+    runSwipe(delta, elapsed);
 
     setPointerStartX(null);
+    setPointerStartAt(null);
     setPointerId(null);
   };
 
   const onPointerCancel = () => {
     setPointerStartX(null);
+    setPointerStartAt(null);
     setPointerId(null);
+  };
+
+  const onTouchStart = (event: ReactTouchEvent<HTMLDivElement>) => {
+    if (viewerState !== null) {
+      return;
+    }
+
+    if (event.touches.length !== 1) {
+      return;
+    }
+
+    touchStartXRef.current = event.touches[0].clientX;
+    touchStartAtRef.current = window.performance.now();
+  };
+
+  const onTouchEnd = (event: ReactTouchEvent<HTMLDivElement>) => {
+    if (viewerState !== null || touchStartXRef.current === null) {
+      return;
+    }
+
+    const endX = event.changedTouches[0]?.clientX ?? touchStartXRef.current;
+    const delta = endX - touchStartXRef.current;
+    const elapsed = window.performance.now() - (touchStartAtRef.current ?? window.performance.now());
+    runSwipe(delta, elapsed);
+
+    touchStartXRef.current = null;
+    touchStartAtRef.current = null;
   };
 
   const onWheel = (event: ReactWheelEvent<HTMLDivElement>) => {
@@ -328,6 +388,8 @@ export function ProjektsCarousel({ items }: ProjektsCarouselProps) {
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerCancel}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
         onWheel={onWheel}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
@@ -335,7 +397,7 @@ export function ProjektsCarousel({ items }: ProjektsCarouselProps) {
         <div className="pp-carousel-track">
           {visibleTiles.map((tile) => (
             <CarouselTile
-              key={`${tile.index}-${tile.offset}`}
+              key={items[tile.index].src}
               item={items[tile.index]}
               offset={tile.offset}
               projectId={projectEntries[tile.index].id}
